@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>MotoControle — Controle para Motoristas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <h1>Moto<span>Controle</span></h1>
+          <div class="header-sub" id="hdate">Carregando...</div>
+        </div>
+        <div class="avatar">MO</div>
+      </div>
+      <div class="balance-card">
+        <div class="balance-label">Saldo do mês</div>
+        <div class="balance-value" id="balance">R$ 0,00</div>
+        <div class="balance-month" id="month-name">—</div>
+        <div class="balance-grid">
+          <div class="bmini">
+            <div class="bl">Ganhos</div>
+            <div class="bv green" id="total-income">R$ 0</div>
+          </div>
+          <div class="bmini">
+            <div class="bl">Gastos</div>
+            <div class="bv red" id="total-expense">R$ 0</div>
+          </div>
+          <div class="bmini">
+            <div class="bl">Corridas</div>
+            <div class="bv blue" id="total-rides">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('registrar')">&#43; Registrar</div>
+      <div class="tab" onclick="switchTab('historico')">Histórico</div>
+      <div class="tab" onclick="switchTab('relatorio')">Relatório</div>
+    </div>
+
+    <div class="content">
+      <div class="section active" id="sec-registrar">
+        <div class="type-toggle">
+          <div class="type-btn income" id="btn-income" onclick="setType('income')">&#43; Ganho / Corrida</div>
+          <div class="type-btn expense inactive" id="btn-expense" onclick="setType('expense')">&#8722; Gasto / Despesa</div>
+        </div>
+        <div class="badge income" id="type-badge">GANHO / CORRIDA</div>
+
+        <div class="form-group">
+          <label>Categoria</label>
+          <select id="category">
+            <option value="corrida_uber">Corrida — Uber</option>
+            <option value="corrida_99">Corrida — 99</option>
+            <option value="corrida_outro">Corrida — Outro app</option>
+            <option value="bonus">Bônus / Incentivo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Valor (R$)</label>
+          <input type="number" id="amount" placeholder="0,00" step="0.01" min="0" inputmode="decimal">
+        </div>
+        <div class="form-group">
+          <label>Data</label>
+          <input type="date" id="entry-date">
+        </div>
+        <div class="form-group">
+          <label>Observação (opcional)</label>
+          <input type="text" id="note" placeholder="Ex: aeroporto, hora do rush...">
+        </div>
+        <button class="btn-submit income" id="add-btn" onclick="addEntry()">Registrar Ganho</button>
+        <div class="msg-feedback" id="msg"></div>
+      </div>
+
+      <div class="section" id="sec-historico">
+        <div class="month-nav">
+          <button onclick="changeHistMonth(-1)">&#8249;</button>
+          <span id="hist-month-label">—</span>
+          <button onclick="changeHistMonth(1)">&#8250;</button>
+        </div>
+        <div id="hist-list"></div>
+      </div>
+
+      <div class="section" id="sec-relatorio">
+        <div class="month-nav">
+          <button onclick="changeRepMonth(-1)">&#8249;</button>
+          <span id="rep-month-label">—</span>
+          <button onclick="changeRepMonth(1)">&#8250;</button>
+        </div>
+        <div id="rep-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
